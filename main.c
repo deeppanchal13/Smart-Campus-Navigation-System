@@ -2,7 +2,6 @@
 
 #define V 5
 
-// Adjacency Matrix
 int adj[V][V] = {0};
 
 // Campus locations
@@ -12,6 +11,69 @@ char *places[V] = {
     "Library",
     "Canteen",
     "Computer Lab"};
+
+// BFS - for finding shortest route
+void BFS(int start, int destination)
+{
+    int visited[V] = {0};
+    int parent[V];
+    int queue[100];
+
+    int front = 0, rear = 0;
+
+    for (int i = 0; i < V; i++)
+        parent[i] = -1;
+
+    queue[rear++] = start;
+    visited[start] = 1;
+
+    while (front < rear)
+    {
+        int node = queue[front++];
+
+        if (node == destination)
+            break;
+
+        for (int i = 0; i < V; i++)
+        {
+            if (adj[node][i] == 1 && !visited[i])
+            {
+                visited[i] = 1;
+                parent[i] = node;
+                queue[rear++] = i;
+            }
+        }
+    }
+
+    if (!visited[destination])
+    {
+        printf("\nNo route available!\n");
+        return;
+    }
+
+    int path[V];
+    int count = 0;
+
+    int current = destination;
+
+    while (current != -1)
+    {
+        path[count++] = current;
+        current = parent[current];
+    }
+
+    printf("\nShortest Route: ");
+
+    for (int i = count - 1; i >= 0; i--)
+    {
+        printf("%s", places[path[i]]);
+
+        if (i != 0)
+            printf(" -> ");
+    }
+
+    printf("\nTotal Edges: %d\n", count - 1);
+}
 
 // DFS - Explore Campus
 int visited[V] = {0};
@@ -77,6 +139,30 @@ int main()
             displayMap();
             break;
 
+        case 2:
+            printf("\nAvailable Locations:\n");
+
+            for (int i = 0; i < V; i++)
+                printf("%d. %s\n", i, places[i]);
+
+            printf("\nEnter Starting Location ID: ");
+            scanf("%d", &start);
+
+            printf("Enter Destination ID: ");
+            scanf("%d", &destination);
+
+            if (start < 0 || start >= V ||
+                destination < 0 || destination >= V)
+            {
+                printf("Invalid Location ID!\n");
+            }
+            else
+            {
+                BFS(start, destination);
+            }
+
+            break;
+
         case 3:
             for (int i = 0; i < V; i++)
                 visited[i] = 0;
@@ -84,9 +170,13 @@ int main()
             printf("\nCampus Exploration using DFS:\n");
             DFS(0);
             break;
-        
-        default:
+
+        case 4:
+            printf("\nThank you for using the system!\n");
             break;
+
+        default:
+            printf("\nInvalid Choice!\n");
         }
     }
 }
