@@ -22,8 +22,9 @@ void BFS(int start, int destination)
     int front = 0, rear = 0;
 
     for (int i = 0; i < V; i++)
+    {
         parent[i] = -1;
-
+    }
     queue[rear++] = start;
     visited[start] = 1;
 
@@ -122,10 +123,14 @@ int main()
     while (1)
     {
         printf("\n================================\n");
-        printf("   SMART CAMPUS NAVIGATION\n");
-        printf("================================\n");
+        printf("\n                                \n");
+        printf("\n                                \n");
+        printf("      SMART CAMPUS NAVIGATION     \n");
+        printf("\n                                \n");
+        printf("\n                                \n");
+        printf("==================================\n");
 
-        printf("1. Display Campus Map\n");
+        printf("\n1. Display Campus Map\n");
         printf("2. Find Route using BFS\n");
         printf("3. Explore Campus using DFS\n");
         printf("4. Exit\n");
@@ -143,7 +148,9 @@ int main()
             printf("\nAvailable Locations:\n");
 
             for (int i = 0; i < V; i++)
+            {
                 printf("%d. %s\n", i, places[i]);
+            }
 
             printf("\nEnter Starting Location ID: ");
             scanf("%d", &start);
@@ -165,7 +172,9 @@ int main()
 
         case 3:
             for (int i = 0; i < V; i++)
+            {
                 visited[i] = 0;
+            }
 
             printf("\nCampus Exploration using DFS:\n");
             DFS(0);
